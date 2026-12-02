@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LanguageToggle from './LanguageToggle.astro';
+import { vacancyRelayRepository, vacancyRelayGitHubLabel } from '../project-links';
 import strings from '../i18n/ui-strings';
 import type { Lang } from '../i18n/ui-strings';
 
@@ -101,6 +102,7 @@ const skillGroups = [
             <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
               &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
             </a>
+            {project.name === "VacancyRelay" && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link">↗ {vacancyRelayGitHubLabel(lang)}</a>}
           </article>
         ))}
       </div>
