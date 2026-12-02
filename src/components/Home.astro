@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { vacancyRelayRepository, repositoryLabel, repositoryNote } from '../i18n/vacancyrelay-links';
 import LanguageToggle from './LanguageToggle.astro';
 import strings from '../i18n/ui-strings';
 import type { Lang } from '../i18n/ui-strings';
@@ -98,9 +99,12 @@ const skillGroups = [
             <div class="project-card-top"><span class="project-glyph" aria-hidden="true">⌘</span><span class="project-index">0{t.projects.indexOf(project) + 1}</span></div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
-              &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
-            </a>
+            <div class="project-actions">
+              <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
+                &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
+              </a>
+              {project.name === 'VacancyRelay' && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link" title={repositoryNote(lang)}>&#8594; {repositoryLabel(lang)}</a>}
+            </div>
           </article>
         ))}
       </div>
@@ -111,3 +115,8 @@ const skillGroups = [
     </footer>
   </div>
 </Layout>
+
+<style>
+  .project-actions { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin-top: auto; }
+  .project-actions .project-link { margin-top: 0; }
+</style>

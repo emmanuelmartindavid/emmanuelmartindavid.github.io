@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { vacancyRelayRepository, repositoryLabel, repositoryNote } from '../i18n/vacancyrelay-links';
 interface Props { lang: 'en' | 'es'; }
 const { lang } = Astro.props;
 const es = lang === 'es';
@@ -64,6 +65,10 @@ const other = es ? '/projects/vacancyrelay/' : '/es/projects/vacancyrelay/';
       <h1>VacancyRelay</h1>
       <p class="study-lead">{t.lead}</p>
       <p class="study-status">{t.status}</p>
+      <div class="repository-actions">
+        <a class="button button-secondary" href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer">{repositoryLabel(lang)} <span aria-hidden="true">↗</span></a>
+        {repositoryNote(lang) && <p class="study-note">{repositoryNote(lang)}</p>}
+      </div>
       <div class="skills-grid">
         {['Python', 'REST APIs', 'GitHub Actions', 'Cloudflare Workers', 'Telegram Bot API', 'GZIP', 'ReportLab'].map(s => <span class="skill-tag">{s}</span>)}
       </div>
@@ -103,6 +108,8 @@ const other = es ? '/projects/vacancyrelay/' : '/es/projects/vacancyrelay/';
   .study-hero{padding:3rem 0;border-bottom:1px solid var(--border)}
   .study-hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;letter-spacing:-.065em;overflow-wrap:anywhere;margin-bottom:1.3rem}
   .study-lead{font-size:clamp(1.05rem,2.5vw,1.4rem);max-width:740px}
+  .repository-actions{margin:0 0 1.5rem}
+  .repository-actions .study-note{color:var(--text-muted)}
   .study-status{color:var(--accent-green);margin:1.2rem 0;font:500 .85rem var(--font-mono)}
   .study section>p{max-width:780px;color:var(--text-muted)}
   .study-stages{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
