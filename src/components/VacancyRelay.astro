@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+interface Props { lang: 'en' | 'es'; }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = es ? {
+  back: 'Volver al portfolio', label: 'AUTOMATIZACIÓN · BACKEND · PROYECTO PERSONAL',
+  lead: 'Motor de búsqueda laboral automatizada, con evaluación explicable de compatibilidad y entrega de oportunidades relevantes.',
+  status: 'Instancia privada operativa · Versión pública en preparación',
+  problem: 'El desafío', problemText: 'Las búsquedas manuales en múltiples portales generan duplicados, resultados desactualizados y ofertas con requisitos incompletos. VacancyRelay separa la recolección de evidencia de la evaluación y de la entrega de alertas, para mantener trazabilidad y evitar recomendaciones sin respaldo.',
+  architecture: 'Arquitectura', stages: [
+    ['Scheduler', 'Cloudflare Workers dispara ejecuciones programadas en GitHub Actions, con comprobaciones para reducir ejecuciones duplicadas.'],
+    ['Recolección', 'Adaptadores Python consultan feeds públicos y APIs de bolsas corporativas; los enlaces sin evidencia suficiente se mantienen separados.'],
+    ['Evaluación', 'Reglas deterministas contrastan requisitos, experiencia, ubicación y vigencia con un perfil configurable.'],
+    ['Entrega', 'Telegram recibe recomendaciones y CVs PDF adaptados a partir de hechos profesionales aprobados.'],
+  ],
+  engineering: 'Decisiones de ingeniería', decisions: [
+    'Deduplicación por identidad de vacante y URL canónica.',
+    'Archivo temporal comprimido, con migración verificada y reversible.',
+    'Supervisor de salud para detectar fallos, ejecuciones omitidas y riesgos de almacenamiento.',
+    'Pruebas automatizadas de regresión y validaciones de evidencia antes de entregar resultados.',
+    'Separación progresiva entre el motor reutilizable y la configuración privada.'
+  ],
+  measured: 'Resultados verificados', metrics: [['7.108','ofertas recolectadas en una ejecución'],['74,77 %','reducción del tamaño de cuatro archivos activos mediante compresión'],['369','pruebas Python aprobadas en una suite de regresión']],
+  metricNote: 'Mediciones puntuales del 2 de diciembre de 2026. Las ofertas recolectadas no equivalen a recomendaciones ni implican cobertura exhaustiva.',
+  limitations: 'Alcance y limitaciones', limitationsText: 'La cobertura depende de fuentes públicas y autorizadas. No se eluden controles de acceso ni se envían postulaciones automáticamente. La elegibilidad, los requisitos o la fecha no confirmados se conservan como incertidumbre.',
+  attribution: 'Origen y autoría', attributionText: 'Proyecto desarrollado a partir del playbook MIT de Juan Pablo Gallegos. Las contribuciones de VacancyRelay incluyen recolección estructurada, evaluación por evidencias, generación de CV, automatización y supervisión. La futura distribución conservará las atribuciones y avisos de licencia aplicables.',
+  alternate: 'English',
+} : {
+  back: 'Back to portfolio', label: 'AUTOMATION · BACKEND · PERSONAL PROJECT',
+  lead: 'Automated job discovery engine with explainable evidence-based matching and delivery of relevant opportunities.',
+  status: 'Operational private deployment · Public release in preparation',
+  problem: 'The challenge', problemText: 'Manual job searches across multiple sites produce duplicates, outdated listings and incomplete requirements. VacancyRelay separates evidence collection, matching and notification delivery to preserve traceability and avoid unsupported recommendations.',
+  architecture: 'Architecture', stages: [
+    ['Scheduler', 'Cloudflare Workers triggers scheduled GitHub Actions runs, with checks to reduce duplicate executions.'],
+    ['Collection', 'Python adapters read public feeds and employer job-board APIs; links with insufficient evidence remain separate.'],
+    ['Matching', 'Deterministic rules compare requirements, experience, geography and freshness against a configurable profile.'],
+    ['Delivery', 'Telegram receives recommendations and tailored PDF resumes based on approved professional facts.'],
+  ],
+  engineering: 'Engineering decisions', decisions: [
+    'Vacancy identity and canonical URL deduplication.',
+    'Compressed rolling archive with verified, reversible migration.',
+    'Health supervisor for failed or missed executions and storage risks.',
+    'Automated regression tests and evidence validation before delivery.',
+    'Progressive separation of reusable engine and private configuration.'
+  ],
+  measured: 'Verified results', metrics: [['7,108','listings collected in one run'],['74.77%','size reduction across four active files through compression'],['369','passing Python tests in a regression suite']],
+  metricNote: 'Point-in-time measurements from December 2, 2026. Collected listings are not recommendations and do not imply exhaustive coverage.',
+  limitations: 'Scope and limitations', limitationsText: 'Coverage depends on public and authorized sources. Access controls are not bypassed, and applications are not submitted automatically. Unconfirmed eligibility, requirements or dates remain uncertain.',
+  attribution: 'Origin and attribution', attributionText: 'Developed from the MIT-licensed job-search playbook by Juan Pablo Gallegos. VacancyRelay contributions include structured collection, evidence-based matching, resume generation, automation and monitoring. Future distribution will retain applicable attribution and license notices.',
+  alternate: 'Español',
+};
+const home = es ? '/es/' : '/';
+const other = es ? '/projects/vacancyrelay/' : '/es/projects/vacancyrelay/';
+---
+<Layout title="VacancyRelay — Emmanuel Martin" lang={lang} description={t.lead} alternateEn="/projects/vacancyrelay/" alternateEs="/es/projects/vacancyrelay/">
+  <main class="container study">
+    <nav class="study-nav" aria-label={es ? 'Navegación' : 'Navigation'}>
+      <a href={home + '#projects'}>← {t.back}</a>
+      <a href={other} class="lang-toggle">{t.alternate}</a>
+    </nav>
+    <header class="study-hero">
+      <p class="hero-eyebrow">{t.label}</p>
+      <h1>VacancyRelay</h1>
+      <p class="study-lead">{t.lead}</p>
+      <p class="study-status">{t.status}</p>
+      <div class="skills-grid">
+        {['Python', 'REST APIs', 'GitHub Actions', 'Cloudflare Workers', 'Telegram Bot API', 'GZIP', 'ReportLab'].map(s => <span class="skill-tag">{s}</span>)}
+      </div>
+    </header>
+    <section class="section">
+      <h2 class="section-title">{t.problem}</h2>
+      <p>{t.problemText}</p>
+    </section>
+    <section class="section">
+      <h2 class="section-title">{t.architecture}</h2>
+      <ol class="study-stages">
+        {t.stages.map(([title, body], i) => <li class="project-card"><span class="project-index">0{i+1}</span><h3>{title}</h3><p>{body}</p></li>)}
+      </ol>
+    </section>
+    <section class="section">
+      <h2 class="section-title">{t.engineering}</h2>
+      <ul class="experience-highlights">{t.decisions.map(d => <li>{d}</li>)}</ul>
+    </section>
+    <section class="section">
+      <h2 class="section-title">{t.measured}</h2>
+      <div class="study-metrics">{t.metrics.map(([value, label]) => <div class="project-card"><strong>{value}</strong><p>{label}</p></div>)}</div>
+      <p class="study-note">{t.metricNote}</p>
+    </section>
+    <section class="section">
+      <h2 class="section-title">{t.limitations}</h2>
+      <p>{t.limitationsText}</p>
+    </section>
+    <section class="section">
+      <h2 class="section-title">{t.attribution}</h2>
+      <p>{t.attributionText}</p>
+    </section>
+    <footer class="footer">VacancyRelay · Emmanuel Martin</footer>
+  </main>
+</Layout>
+<style>
+  .study-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:2rem 0;font:500 .85rem var(--font-mono)}
+  .study-hero{padding:3rem 0;border-bottom:1px solid var(--border)}
+  .study-hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;letter-spacing:-.065em;overflow-wrap:anywhere;margin-bottom:1.3rem}
+  .study-lead{font-size:clamp(1.05rem,2.5vw,1.4rem);max-width:740px}
+  .study-status{color:var(--accent-green);margin:1.2rem 0;font:500 .85rem var(--font-mono)}
+  .study section>p{max-width:780px;color:var(--text-muted)}
+  .study-stages{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .study-stages .project-index{margin-bottom:.7rem}
+  .study-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .study-metrics strong{font:700 clamp(1.6rem,3.5vw,2.4rem) var(--font-mono);color:var(--accent);margin-bottom:.75rem}
+  .study-metrics p,.study-stages p{margin-bottom:0}
+  .study-note{font-size:.82rem;margin-top:1rem}
+  @media(max-width:700px){.study-stages,.study-metrics{grid-template-columns:1fr}.study-hero{padding:2rem 0 3rem}}
+</style>
