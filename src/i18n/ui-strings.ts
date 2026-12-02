@@ -43,8 +43,8 @@ const languages = {
         url: 'https://github.com/emmanuelmartindavid/ansible-windows-migration',
       },
       {
-        name: 'devSecOps_lab',
-        description: 'DevSecOps laboratory environment with container scanning, CI/CD security integration, and infrastructure as code best practices.',
+        name: 'SecureOps',
+        description: 'Full-stack incident response lab with FastAPI, PostgreSQL, React and TypeScript. Implements role-based access, signed idempotent webhooks, concurrent workers, audit trails and Prometheus/Grafana observability. Validated by automated integration tests, dependency audits and container security scanning.',
         url: 'https://github.com/emmanuelmartindavid/devSecOps_lab',
       },
       {
@@ -101,8 +101,8 @@ const languages = {
         url: 'https://github.com/emmanuelmartindavid/ansible-windows-migration',
       },
       {
-        name: 'devSecOps_lab',
-        description: 'Laboratorio DevSecOps con escaneo de contenedores, integraci\u00f3n de seguridad CI/CD y mejores pr\u00e1cticas de infrastructure as code.',
+        name: 'SecureOps',
+        description: 'Laboratorio full-stack de gestión de incidentes con FastAPI, PostgreSQL, React y TypeScript. Incluye permisos por rol, webhooks firmados e idempotentes, workers concurrentes, auditoría y observabilidad con Prometheus y Grafana. Validado mediante pruebas de integración, auditoría de dependencias y escaneo de seguridad de contenedores.',
         url: 'https://github.com/emmanuelmartindavid/devSecOps_lab',
       },
       {
