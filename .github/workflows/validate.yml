@@ -1,0 +1,26 @@
+name: Validate portfolio
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify bilingual case-study pages and links
+        run: |
+          test -f dist/projects/vacancyrelay/index.html
+          test -f dist/es/projects/vacancyrelay/index.html
+          grep -q 'href="/projects/vacancyrelay/"' dist/index.html
+          grep -q 'href="/es/projects/vacancyrelay/"' dist/es/index.html
+          grep -q 'VacancyRelay' dist/projects/vacancyrelay/index.html
+          grep -q 'VacancyRelay' dist/es/projects/vacancyrelay/index.html
