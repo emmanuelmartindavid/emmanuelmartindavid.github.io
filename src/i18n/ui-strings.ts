@@ -33,6 +33,11 @@ const languages = {
     ],
     projects: [
       {
+        name: 'VacancyRelay',
+        description: 'Automated job discovery and evidence-based matching engine. Integrates public job feeds and employer APIs, deduplicates records, tailors resumes and delivers Telegram alerts through a monitored scheduler. Python, GitHub Actions and Cloudflare Workers. Private deployment; open-source release in preparation.',
+        url: '/projects/vacancyrelay/',
+      },
+      {
         name: 'ansible-windows-migration',
         description: 'National migration of 500+ Windows Server 2008 to virtualized environments on Hyper-V / Windows Server 2019 using Ansible playbooks integrated into CI/CD pipelines.',
         url: 'https://github.com/emmanuelmartindavid/ansible-windows-migration',
@@ -85,6 +90,11 @@ const languages = {
       },
     ],
     projects: [
+      {
+        name: 'VacancyRelay',
+        description: 'Motor automatizado de búsqueda laboral y evaluación por evidencias. Integra feeds públicos y APIs de empresas, deduplica registros, adapta CVs y envía alertas por Telegram mediante un scheduler supervisado. Python, GitHub Actions y Cloudflare Workers. Despliegue privado; publicación open source en preparación.',
+        url: '/es/projects/vacancyrelay/',
+      },
       {
         name: 'ansible-windows-migration',
         description: 'Migraci\u00f3n nacional de m\u00e1s de 500 servidores Windows Server 2008 a entornos virtualizados en Hyper-V / Windows Server 2019 utilizando Ansible playbooks integrados en pipelines CI/CD.',
