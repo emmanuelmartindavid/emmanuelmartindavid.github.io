@@ -98,8 +98,8 @@ const skillGroups = [
             <div class="project-card-top"><span class="project-glyph" aria-hidden="true">⌘</span><span class="project-index">0{t.projects.indexOf(project) + 1}</span></div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            <a href={project.url} target="_blank" rel="noopener noreferrer" class="project-link">
-              &#8594; {t.viewProject}
+            <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
+              &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
             </a>
           </article>
         ))}
