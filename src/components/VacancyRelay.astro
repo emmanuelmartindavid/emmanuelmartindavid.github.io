@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { vacancyRelayRepository, vacancyRelayGitHubLabel } from '../project-links';
 interface Props { lang: 'en' | 'es'; }
 const { lang } = Astro.props;
 const es = lang === 'es';
@@ -64,6 +65,10 @@ const other = es ? '/projects/vacancyrelay/' : '/es/projects/vacancyrelay/';
       <h1>VacancyRelay</h1>
       <p class="study-lead">{t.lead}</p>
       <p class="study-status">{t.status}</p>
+      <div class="hero-actions">
+        <a class="button button-secondary" href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer">{vacancyRelayGitHubLabel(lang)} <span aria-hidden="true">↗</span></a>
+      </div>
+      {vacancyRelayRepository.visibility === "private" && <p class="study-note repo-note">{es ? "El código requiere acceso autorizado. El caso de estudio es público; la versión open source se publicará por separado." : "Source code requires authorized access. This case study is public; the open-source version will be released separately."}</p>}
       <div class="skills-grid">
         {['Python', 'REST APIs', 'GitHub Actions', 'Cloudflare Workers', 'Telegram Bot API', 'GZIP', 'ReportLab'].map(s => <span class="skill-tag">{s}</span>)}
       </div>
@@ -111,5 +116,6 @@ const other = es ? '/projects/vacancyrelay/' : '/es/projects/vacancyrelay/';
   .study-metrics strong{font:700 clamp(1.6rem,3.5vw,2.4rem) var(--font-mono);color:var(--accent);margin-bottom:.75rem}
   .study-metrics p,.study-stages p{margin-bottom:0}
   .study-note{font-size:.82rem;margin-top:1rem}
+  .repo-note{color:var(--text-muted);margin-bottom:1.2rem}
   @media(max-width:700px){.study-stages,.study-metrics{grid-template-columns:1fr}.study-hero{padding:2rem 0 3rem}}
 </style>
