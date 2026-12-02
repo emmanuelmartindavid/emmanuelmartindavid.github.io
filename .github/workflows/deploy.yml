@@ -39,6 +39,11 @@ jobs:
           test -f dist/es/projects/vacancyrelay/index.html
           grep -q 'href="/projects/vacancyrelay/"' dist/index.html
           grep -q 'href="/es/projects/vacancyrelay/"' dist/es/index.html
+          for page in dist/index.html dist/es/index.html dist/projects/vacancyrelay/index.html dist/es/projects/vacancyrelay/index.html; do
+            grep -q 'href="https://github.com/emmanuelmartindavid/tech-job-search-private"' "$page"
+          done
+          grep -q 'GitHub (private repository)' dist/projects/vacancyrelay/index.html
+          grep -q 'GitHub (repositorio privado)' dist/es/projects/vacancyrelay/index.html
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
