@@ -8,4 +8,4 @@ const href = lang === 'en' ? '/' : '/es/';
 const label = lang === 'en' ? 'EN' : 'ES';
 ---
 
-<a href={href} class="lang-toggle">{label}</a>
+<a href={href} class="lang-toggle" hreflang={lang} lang={lang} aria-label={lang === "en" ? "Read in English" : "Leer en español"}>{label}</a>
