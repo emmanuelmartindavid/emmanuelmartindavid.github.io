@@ -48,8 +48,8 @@ const languages = {
         url: 'https://github.com/emmanuelmartindavid/devSecOps_lab',
       },
       {
-        name: 'Auditoria-Hardware-Sucursales',
-        description: 'Automated hardware audit tool in PowerShell for mass equipment discovery across nationwide branches, centralizing data and generating Excel reports.',
+        name: 'FleetAudit',
+        description: 'PowerShell 7 hardware compliance automation lab with evidence validation, persistent audit history, hardware change detection, CSV/Excel reporting and an opt-in local Windows collector. Validated on Linux and Windows with a synthetic scenario of 2,000 devices and 4,000 observations.',
         url: 'https://github.com/emmanuelmartindavid/Auditoria-Hardware-Sucursales',
       },
     ],
@@ -106,8 +106,8 @@ const languages = {
         url: 'https://github.com/emmanuelmartindavid/devSecOps_lab',
       },
       {
-        name: 'Auditoria-Hardware-Sucursales',
-        description: 'Herramienta automatizada de auditor\u00eda de hardware en PowerShell para relevamiento masivo de equipos en sucursales a nivel nacional, centralizando datos y generando reportes Excel.',
+        name: 'FleetAudit',
+        description: 'Laboratorio de auditoría de hardware en PowerShell 7 con validación de evidencias, historial persistente, detección de cambios, reportes CSV/Excel y recolector local opcional para Windows. Validado en Linux y Windows con un escenario sintético de 2.000 equipos y 4.000 observaciones.',
         url: 'https://github.com/emmanuelmartindavid/Auditoria-Hardware-Sucursales',
       },
     ],
