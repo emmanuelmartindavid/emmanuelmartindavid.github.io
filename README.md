@@ -1,15 +1,18 @@
-# Emmanuel Martin David — Portfolio
+# Emmanuel Martin — Engineering portfolio
 
-Personal portfolio built with [Astro](https://astro.build) and deployed on GitHub Pages.
+Bilingual static Astro portfolio for backend development and automation engineering.
 
-## Tech Stack
+## Development
 
-- **Framework:** Astro 6
-- **Styling:** CSS (dark theme, terminal-inspired)
-- **Deploy:** GitHub Pages via GitHub Actions
+Run `npm ci`, then `npm run dev` or `npm run build`.
 
-## Deployment
+The GitHub Pages pipeline fetches the two screenshots from the verified public v1.0.0 project releases into public/evidence before building. For equivalent local preview, download these release assets into that directory:
 
-Pushing to `main` triggers the GitHub Actions workflow (`.github/workflows/deploy.yml`) which builds and deploys automatically to GitHub Pages.
+- secureops.png: https://github.com/emmanuelmartindavid/devSecOps_lab/releases/download/v1.0.0/incident-workspace.png
+- mailflow.png: https://github.com/emmanuelmartindavid/email-task-automation/releases/download/v1.0.0/mailflow-preview.png
 
-**Live site:** [emmanuelmartindavid.github.io](https://emmanuelmartindavid.github.io)
+## Validation
+
+CI verifies bilingual case-study routes, public evidence links, canonical metadata and browser behavior at 390px and 1440px. Browser screenshots are uploaded as CI artifacts. Project metrics are explicitly synthetic lab results; professional experience remains separate from demonstration results.
+
+Production deploys through GitHub Pages after the build and checks pass.

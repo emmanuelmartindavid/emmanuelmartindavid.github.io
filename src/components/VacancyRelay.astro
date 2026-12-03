@@ -55,7 +55,7 @@ const home = es ? '/es/' : '/';
 const other = es ? '/projects/vacancyrelay/' : '/es/projects/vacancyrelay/';
 ---
 <Layout title="VacancyRelay — Emmanuel Martin" lang={lang} description={t.lead} alternateEn="/projects/vacancyrelay/" alternateEs="/es/projects/vacancyrelay/">
-  <main class="container study">
+  <main class="container study" id="main-content">
     <nav class="study-nav" aria-label={es ? 'Navegación' : 'Navigation'}>
       <a href={home + '#projects'}>← {t.back}</a>
       <a href={other} class="lang-toggle">{t.alternate}</a>

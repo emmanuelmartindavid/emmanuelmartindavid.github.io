@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { vacancyRelayRepository, repositoryLabel, repositoryNote } from '../i18n/vacancyrelay-links';
+import { studies, studyPath, releaseUrl, repoUrl } from '../i18n/project-studies';
 import LanguageToggle from './LanguageToggle.astro';
 import strings from '../i18n/ui-strings';
 import type { Lang } from '../i18n/ui-strings';
@@ -11,6 +12,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = strings[lang];
+const es = lang === 'es';
+const order = ['SecureOps','MigrationOps','VacancyRelay','FleetAudit','MailFlow'];
+const projects = [...t.projects].sort((a,b) => order.indexOf(a.name)-order.indexOf(b.name));
 const altLang = lang === 'en' ? 'es' : 'en';
 
 const skillGroups = [
@@ -21,13 +25,12 @@ const skillGroups = [
 ];
 ---
 
-<Layout title="Emmanuel Martin — Automation Engineer" lang={lang}>
+<Layout title="Emmanuel Martin — Backend Developer & Automation Engineer" lang={lang} description={es ? "Desarrollador backend y especialista en automatización. Laravel, APIs, Python, Ansible y proyectos con evidencia verificable." : "Backend developer and automation engineer. Laravel, REST APIs, Python, Ansible and reproducible engineering projects."}>
   <div class="container">
+    <nav class="site-nav" aria-label={es?"Navegación principal":"Main navigation"}><a class="brand" href={es?"/es/":"/"}>EM<span>.</span></a><div><a href="#projects">{es?"Proyectos":"Projects"}</a><a href="#experience">{es?"Experiencia":"Experience"}</a><a href="#skills">{es?"Habilidades":"Skills"}</a></div><LanguageToggle lang={altLang} /></nav>
+    <main id="main-content">
     <section class="hero" id="home">
-      <div class="hero-top">
-        <div class="terminal-line">$ whoami</div>
-        <LanguageToggle lang={altLang} />
-      </div>
+      <div class="hero-top"><div class="terminal-line">$ whoami</div></div>
       <p class="hero-eyebrow">{lang === 'es' ? 'DESARROLLO · AUTOMATIZACIÓN · INTEGRACIONES' : 'DEVELOPMENT · AUTOMATION · INTEGRATIONS'}</p>
       <h1>Emmanuel <span>Martin</span></h1>
       <p class="subtitle">{t.subtitle}</p>
@@ -53,12 +56,41 @@ const skillGroups = [
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <span>{t.location}</span>
       </p>
-      <p class="about">
-        {t.about}
-        <span class="cursor"></span>
-      </p>
+      <p class="about">{es ? "Desarrollo sistemas backend e integraciones financieras con Laravel, REST APIs y webhooks. Construyo automatizaciones confiables con Python, PowerShell y Ansible, respaldadas por pruebas y pipelines CI/CD." : "I build backend systems and financial integrations with Laravel, REST APIs and webhooks. I develop reliable automation with Python, PowerShell and Ansible, backed by tests and CI/CD pipelines."}</p>
+      <div class="impact-strip" aria-label={es?'Experiencia profesional':'Professional experience'}>
+        <div><strong>500+</strong><span>{es?'servidores en migraciones empresariales':'servers in enterprise migrations'}</span></div>
+        <div><strong>80%</strong><span>{es?'reducción de tiempos de controles manuales':'reduction in manual control time'}</span></div>
+        <div><strong>4</strong><span>{es?'laboratorios con releases verificadas':'labs with verified releases'}</span></div>
+      </div>
     </section>
 
+    <section class="section" id="projects">
+      <h2 class="section-title">{t.sections.projects}</h2>
+      <div class="projects-grid">
+        {projects.map((project, index) => {
+          const study = studies.find(s => s.name === project.name);
+          const href = study ? studyPath(study,lang) : project.url;
+          return (
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-glyph" aria-hidden="true">⌘</span><span class="project-index">0{index + 1}</span></div>
+            <h3>{project.name}</h3>
+            {study && <p class="project-category">{study.category[es?1:0]} · v1.0.0</p>}
+            {study?.screenshot && <a class="card-preview" href={href}><img src={'/evidence/'+study.slug+'.png'} alt={es?'Captura de '+study.name:'Screenshot of '+study.name} loading="lazy" decoding="async" /></a>}
+            <p>{study ? study[lang].lead : project.description}</p>
+            {study && <div class="card-metrics">{study[lang].metrics.map(([value,label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>}
+            {study && <div class="skills-grid project-stack">{study.stack.slice(0,4).map(s=><span class="skill-tag">{s}</span>)}</div>}
+            <div class="project-actions">
+              <a href={href} class="project-link">
+                &#8594; {es ? 'Ver caso de estudio' : 'View case study'}
+              </a>
+              {study && <a href={repoUrl(study)} class="project-link">GitHub ↗</a>}
+              {study && <a href={releaseUrl(study)} class="project-link">{es?'Release y evidencia':'Release & evidence'} ↗</a>}
+              {project.name === 'VacancyRelay' && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link" title={repositoryNote(lang)}>&#8594; {repositoryLabel(lang)}</a>}
+            </div>
+          </article>
+        ); })}
+      </div>
+    </section>
     <section class="section" id="skills">
       <h2 class="section-title">{t.sections.skills}</h2>
       <div class="skill-groups">
@@ -91,24 +123,7 @@ const skillGroups = [
       ))}
     </section>
 
-    <section class="section" id="projects">
-      <h2 class="section-title">{t.sections.projects}</h2>
-      <div class="projects-grid">
-        {t.projects.map((project) => (
-          <article class="project-card">
-            <div class="project-card-top"><span class="project-glyph" aria-hidden="true">⌘</span><span class="project-index">0{t.projects.indexOf(project) + 1}</span></div>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <div class="project-actions">
-              <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
-                &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
-              </a>
-              {project.name === 'VacancyRelay' && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link" title={repositoryNote(lang)}>&#8594; {repositoryLabel(lang)}</a>}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    </main>
 
     <footer class="footer">
       <p>&copy; {new Date().getFullYear()} Emmanuel Martin. {t.footer}</p>
@@ -119,4 +134,9 @@ const skillGroups = [
 <style>
   .project-actions { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; margin-top: auto; }
   .project-actions .project-link { margin-top: 0; }
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--border)}
+  .site-nav>div{display:flex;flex-wrap:wrap;gap:clamp(.7rem,3vw,1.8rem);font-size:.9rem}.brand{font-weight:800;font-size:1.25rem;color:var(--text)}.brand span{color:var(--accent)}
+  .hero{min-height:auto;padding:3rem 0 4rem}.hero-top{margin-bottom:2rem}.impact-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem;max-width:800px}.impact-strip>div,.card-metrics>div{display:flex;flex-direction:column;gap:.4rem}.impact-strip>div{border-left:2px solid var(--accent);padding-left:1rem}.impact-strip strong{font:700 1.7rem var(--font-mono);color:var(--accent)}.impact-strip span,.card-metrics span{font-size:.8rem;color:var(--text-muted)}
+  .project-card .project-category{color:var(--accent-green);font:.75rem var(--font-mono);margin-bottom:.8rem}.card-preview{display:block;overflow:hidden;border-radius:8px;border:1px solid var(--border);margin-bottom:1rem}.card-preview img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--bg)}.card-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;padding:.85rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1rem}.card-metrics strong{font:600 1rem var(--font-mono);color:var(--text)}.project-stack{margin-bottom:1rem}.project-stack .skill-tag{font-size:.7rem}.project-card .project-link{padding-top:.3rem}
+  @media(max-width:540px){.site-nav{flex-wrap:wrap}.site-nav>div{order:3;flex-basis:100%}.impact-strip{grid-template-columns:1fr;gap:.8rem}.card-metrics{grid-template-columns:1fr}.card-metrics>div{flex-direction:row;align-items:baseline;gap:.7rem}}
 </style>
