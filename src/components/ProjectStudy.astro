@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {assetUrl,repoUrl,releaseUrl,studyPath} from '../i18n/project-studies';
+import type {Locale,studies} from '../i18n/project-studies';
+interface Props { lang:Locale; study:(typeof studies)[number] }
+const {lang,study}=Astro.props;
+const es=lang==='es';
+const t=study[lang];
+---
+<Layout title={study.name + ' — ' + t.title + ' | Emmanuel Martin'} lang={lang} description={t.lead} alternateEn={studyPath(study,'en')} alternateEs={studyPath(study,'es')}>
+  <main class="container evidence-study" id="main-content">
+    <nav class="study-nav" aria-label={es?'Navegación':'Navigation'}>
+      <a href={(es?'/es/':'/')+'#projects'}>← {es?'Volver a proyectos':'Back to projects'}</a>
+      <a class="lang-toggle" href={studyPath(study,es?'en':'es')}>{es?'English':'Español'}</a>
+    </nav>
+    <header class="study-hero">
+      <p class="hero-eyebrow">{study.category[es?1:0]} · v1.0.0</p>
+      <h1>{study.name}</h1>
+      <h2>{t.title}</h2>
+      <p class="study-lead">{t.lead}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={releaseUrl(study)}>{es?'Ver release y evidencia':'View release & evidence'} ↗</a>
+        <a class="button button-secondary" href={repoUrl(study)}>GitHub ↗</a>
+      </div>
+      <div class="skills-grid">{study.stack.map(s=><span class="skill-tag">{s}</span>)}</div>
+    </header>
+    <section class="section">
+      <h2 class="section-title">{es?'Resultados verificados':'Verified results'}</h2>
+      <div class="evidence-metrics">{t.metrics.map(([value,label])=><div class="metric"><strong>{value}</strong><span>{label}</span></div>)}</div>
+      <p class="study-note">{es?'Evidencia de la release v1.0.0; los datos del laboratorio son sintéticos.':'Evidence from v1.0.0; lab data is synthetic.'}</p>
+    </section>
+    {study.screenshot && <section class="section">
+      <h2 class="section-title">{es?'Aplicación real en ejecución':'Actual running application'}</h2>
+      <figure class="evidence-figure"><a href={assetUrl(study,study.screenshot)}><img src={'/evidence/'+study.slug+'.png'} alt={es?'Captura de '+study.name+' con datos sintéticos':'Screenshot of '+study.name+' with synthetic data'} loading="lazy" decoding="async" /></a><figcaption>{es?'Captura generada durante las pruebas automatizadas de interfaz.':'Screenshot generated during automated UI tests.'}</figcaption></figure>
+    </section>}
+    <section class="section"><h2 class="section-title">{es?'El desafío':'The challenge'}</h2><p>{t.challenge}</p></section>
+    <section class="section"><h2 class="section-title">{es?'Decisiones de ingeniería':'Engineering decisions'}</h2><ul class="experience-highlights">{t.decisions.map(d=><li>{d}</li>)}</ul></section>
+    <section class="section"><h2 class="section-title">{es?'Evidencia descargable':'Downloadable evidence'}</h2><div class="evidence-links">{study.evidence.map(e=><a class="button button-secondary" href={assetUrl(study,e.file)}>{e[lang]} ↗</a>)}</div></section>
+    <section class="section"><h2 class="section-title">{es?'Alcance y limitaciones':'Scope and limitations'}</h2><p>{t.limitations}</p></section>
+    <footer class="footer">{study.name} · Emmanuel Martin</footer>
+  </main>
+</Layout>
+<style>
+.study-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:2rem 0;font:500 .85rem var(--font-mono)}
+.study-hero{padding:3rem 0;border-bottom:1px solid var(--border)}
+.study-hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;letter-spacing:-.065em;margin-bottom:1rem}
+.study-hero h2{font-size:clamp(1.25rem,3vw,1.7rem);margin-bottom:.7rem}
+.study-lead,.evidence-study section>p{max-width:780px;color:var(--text-muted)}
+.study-note,.evidence-figure figcaption{font-size:.82rem;color:var(--text-muted);margin-top:.8rem}
+.evidence-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.metric{display:flex;flex-direction:column;gap:.5rem;padding:1.25rem;border:1px solid var(--border);background:var(--bg-card);border-radius:12px}
+.metric strong{font:700 clamp(1.5rem,4vw,2.1rem) var(--font-mono);color:var(--accent)}
+.metric span{font-size:.9rem;color:var(--text-muted)}
+.evidence-figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+.evidence-links{display:flex;flex-wrap:wrap;gap:.7rem}
+@media(max-width:700px){.evidence-metrics{grid-template-columns:1fr}.study-hero{padding:2rem 0}}
+</style>
