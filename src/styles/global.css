@@ -15,9 +15,9 @@
   --text-muted: #94a3b8;
   --accent: #00d4ff;
   --accent-dim: rgba(0, 212, 255, 0.1);
-  --accent-green: #10b981;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Inter', sans-serif;
+  --accent-green: #4adea8;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html {
