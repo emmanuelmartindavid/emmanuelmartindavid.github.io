@@ -38,8 +38,8 @@ const languages = {
         url: '/projects/vacancyrelay/',
       },
       {
-        name: 'ansible-windows-migration',
-        description: 'National migration of 500+ Windows Server 2008 to virtualized environments on Hyper-V / Windows Server 2019 using Ansible playbooks integrated into CI/CD pipelines.',
+        name: 'MigrationOps',
+        description: 'Offline migration orchestration lab inspired by enterprise Windows Server migrations. Python, Ansible and SQLite: persistent checkpoints, explicit approval gates, simulated rollback and retry, bounded batch concurrency, audit trails and reproducible CI reports.',
         url: 'https://github.com/emmanuelmartindavid/ansible-windows-migration',
       },
       {
@@ -96,8 +96,8 @@ const languages = {
         url: '/es/projects/vacancyrelay/',
       },
       {
-        name: 'ansible-windows-migration',
-        description: 'Migraci\u00f3n nacional de m\u00e1s de 500 servidores Windows Server 2008 a entornos virtualizados en Hyper-V / Windows Server 2019 utilizando Ansible playbooks integrados en pipelines CI/CD.',
+        name: 'MigrationOps',
+        description: 'Laboratorio de orquestación de migraciones inspirado en migraciones empresariales de Windows Server. Python, Ansible y SQLite: checkpoints persistentes, aprobaciones explícitas, rollback y reintentos simulados, concurrencia acotada, auditoría y reportes reproducibles en CI.',
         url: 'https://github.com/emmanuelmartindavid/ansible-windows-migration',
       },
       {
