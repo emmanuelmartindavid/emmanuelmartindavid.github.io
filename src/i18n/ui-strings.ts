@@ -4,9 +4,9 @@ const languages = {
     location: 'Buenos Aires, Argentina',
     about: `Automation Engineer and Backend Developer with 2+ years of experience in high-availability environments. Currently building backend applications with PHP (Laravel) at Interplan S.A., building financial management tools with Laravel, Livewire, Tailwind CSS, JavaScript, MySQL, REST APIs, webhooks and Git-based workflows, while leveraging AI agents and CLI tools such as Opencode and Claude for scripting, automation, and rapid prototyping. Previously at Banco de la Naci\u00f3n Argentina, designed an automation ecosystem in Python and PowerShell that reduced manual processes by 80%, and orchestrated the migration of 500+ servers using Ansible and CI/CD pipelines. Expanding into Docker, AWS, and advanced DevOps practices.`,
     sections: {
-      skills: 'skills',
-      experience: 'experience',
-      projects: 'projects',
+      skills: 'Technical skills',
+      experience: 'Professional experience',
+      projects: 'Selected projects',
     },
     experience: [
       {
@@ -67,9 +67,9 @@ const languages = {
     location: 'Buenos Aires, Argentina',
     about: `Automation Engineer y Backend Developer con 2+ a\u00f1os de experiencia en entornos de alta disponibilidad. Actualmente desarrollo aplicaciones backend con PHP (Laravel) en Interplan S.A., desarrollando herramientas de gestión financiera con Laravel, Livewire, Tailwind CSS, JavaScript, MySQL, APIs REST, webhooks y Git, aprovechando agentes de AI y herramientas CLI como Opencode y Claude para scripting, automatizaciones y prototipado r\u00e1pido. Previamente en Banco de la Naci\u00f3n Argentina, dise\u00f1\u00e9 un ecosistema de automatizaci\u00f3n en Python y PowerShell que redujo los procesos manuales en un 80%, y orquest\u00e9 la migraci\u00f3n de m\u00e1s de 500 servidores utilizando Ansible y pipelines CI/CD. Expandi\u00e9ndome hacia Docker, AWS y pr\u00e1cticas avanzadas de DevOps.`,
     sections: {
-      skills: 'skills',
-      experience: 'experiencia',
-      projects: 'proyectos',
+      skills: 'Habilidades técnicas',
+      experience: 'Experiencia profesional',
+      projects: 'Proyectos destacados',
     },
     experience: [
       {

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { vacancyRelayRepository, repositoryLabel, repositoryNote } from '../i18n/vacancyrelay-links';
+import { projectEvidence } from '../i18n/project-evidence';
 import LanguageToggle from './LanguageToggle.astro';
 import strings from '../i18n/ui-strings';
 import type { Lang } from '../i18n/ui-strings';
@@ -11,6 +12,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = strings[lang];
+const es = lang === 'es';
+const evidence = projectEvidence(lang);
+const order = ['SecureOps','VacancyRelay','MigrationOps','FleetAudit','MailFlow'];
+const projects = [...t.projects].sort((a,b) => order.indexOf(a.name) - order.indexOf(b.name));
 const altLang = lang === 'en' ? 'es' : 'en';
 
 const skillGroups = [
@@ -21,16 +26,23 @@ const skillGroups = [
 ];
 ---
 
-<Layout title="Emmanuel Martin — Automation Engineer" lang={lang}>
+<Layout title="Emmanuel Martin — Backend Developer & Automation Engineer" lang={lang} description={es ? "Desarrollador backend PHP/Laravel y especialista en automatización con Python, APIs, webhooks y CI/CD. Experiencia y proyectos técnicos de Emmanuel Martin." : "Backend developer specializing in PHP/Laravel, Python automation, APIs, webhooks and CI/CD. Explore Emmanuel Martin’s experience and technical projects."}>
   <div class="container">
-    <section class="hero" id="home">
-      <div class="hero-top">
-        <div class="terminal-line">$ whoami</div>
+    <a class="skip-link" href="#main-content">{es ? 'Ir al contenido' : 'Skip to content'}</a>
+    <header class="site-header">
+      <a class="brand" href={es ? '/es/' : '/'}>EM<span>.</span></a>
+      <nav aria-label={es ? 'Navegación principal' : 'Main navigation'}>
+        <a href="#projects">{es ? 'Proyectos' : 'Projects'}</a>
+        <a href="#experience">{es ? 'Experiencia' : 'Experience'}</a>
+        <a href="#skills">{es ? 'Habilidades' : 'Skills'}</a>
         <LanguageToggle lang={altLang} />
-      </div>
+      </nav>
+    </header>
+    <main id="main-content">
+    <section class="hero" id="home">
       <p class="hero-eyebrow">{lang === 'es' ? 'DESARROLLO · AUTOMATIZACIÓN · INTEGRACIONES' : 'DEVELOPMENT · AUTOMATION · INTEGRATIONS'}</p>
       <h1>Emmanuel <span>Martin</span></h1>
-      <p class="subtitle">{t.subtitle}</p>
+      <p class="subtitle">{es ? "Desarrollador Backend · Automation Engineer" : "Backend Developer · Automation Engineer"}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#projects">{lang === 'es' ? 'Ver proyectos' : 'Explore projects'} <span aria-hidden="true">↗</span></a>
         <a class="button button-secondary" href="mailto:emmanuelmartindavid1@gmail.com">{lang === 'es' ? 'Contactar' : 'Get in touch'}</a>
@@ -54,9 +66,38 @@ const skillGroups = [
         <span>{t.location}</span>
       </p>
       <p class="about">
-        {t.about}
-        <span class="cursor"></span>
+        {es ? 'Desarrollo sistemas de gestión financiera e integraciones de pagos con PHP/Laravel, APIs REST y webhooks. Mi experiencia previa en infraestructura bancaria combina Python, PowerShell, Ansible y CI/CD para automatizar operaciones a escala.' : 'I build financial management systems and payment integrations with PHP/Laravel, REST APIs and webhooks. My banking infrastructure background combines Python, PowerShell, Ansible and CI/CD to automate operations at scale.'}
+
       </p>
+      <div class="impact-grid" aria-label={es ? 'Experiencia profesional' : 'Professional experience'}>
+        <div><strong>2+</strong><span>{es ? 'años de experiencia' : 'years of experience'}</span></div>
+        <div><strong>500+</strong><span>{es ? 'servidores en migraciones' : 'servers in migration work'}</span></div>
+        <div><strong>80%</strong><span>{es ? 'reducción en tiempos de controles manuales' : 'reduction in manual control time'}</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2 class="section-title">{t.sections.projects}</h2>
+      <div class="projects-grid">
+        {projects.map((project, index) => (
+          <article class="project-card">
+            <div class="project-card-top"><span class="project-index">{String(index + 1).padStart(2, "0")} / {evidence[project.name].release ? "v1.0.0" : (es ? "Caso de estudio" : "Case study")}</span></div>
+            <h3>{project.name}</h3>
+            <div class="project-stack">{evidence[project.name].stack.map((tech) => <span>{tech}</span>)}</div>
+            <p>{project.description}</p>
+            <div class="project-proof"><strong>{evidence[project.name].metric}</strong><span>{evidence[project.name].detail}</span></div>
+            {evidence[project.name].image && <a class="project-image" href={evidence[project.name].image} target="_blank" rel="noopener noreferrer"><img src={evidence[project.name].image} alt={evidence[project.name].imageAlt} loading="lazy" decoding="async" width="800" height="450" /></a>}
+            <div class="project-actions">
+              <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
+                &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
+              </a>
+              {evidence[project.name].release && <a href={evidence[project.name].release} class="project-link" target="_blank" rel="noopener noreferrer">↗ Release v1.0.0</a>}
+              {evidence[project.name].artifact && <a href={evidence[project.name].artifact} class="project-link" target="_blank" rel="noopener noreferrer">↓ {evidence[project.name].artifactLabel}</a>}
+              {project.name === 'VacancyRelay' && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link" title={repositoryNote(lang)}>&#8594; {repositoryLabel(lang)}</a>}
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
 
     <section class="section" id="skills">
@@ -91,25 +132,7 @@ const skillGroups = [
       ))}
     </section>
 
-    <section class="section" id="projects">
-      <h2 class="section-title">{t.sections.projects}</h2>
-      <div class="projects-grid">
-        {t.projects.map((project) => (
-          <article class="project-card">
-            <div class="project-card-top"><span class="project-glyph" aria-hidden="true">⌘</span><span class="project-index">0{t.projects.indexOf(project) + 1}</span></div>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <div class="project-actions">
-              <a href={project.url} target={project.url.startsWith('/') ? undefined : '_blank'} rel={project.url.startsWith('/') ? undefined : 'noopener noreferrer'} class="project-link">
-                &#8594; {project.url.startsWith('/') ? (lang === 'es' ? 'Ver caso de estudio' : 'View case study') : t.viewProject}
-              </a>
-              {project.name === 'VacancyRelay' && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link" title={repositoryNote(lang)}>&#8594; {repositoryLabel(lang)}</a>}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
+    </main>
     <footer class="footer">
       <p>&copy; {new Date().getFullYear()} Emmanuel Martin. {t.footer}</p>
     </footer>

@@ -8,8 +8,10 @@ interface Props {
 }
 
 const { title, lang = 'en', description = 'Emmanuel Martin — Backend Developer, Laravel, APIs and Automation Engineer', alternateEn = '/', alternateEs = '/es/' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialLocale = lang === 'es' ? 'es_AR' : 'en_US';
 ---
-
+ 
 <!doctype html>
 <html lang={lang}>
   <head>
@@ -18,6 +20,16 @@ const { title, lang = 'en', description = 'Emmanuel Martin — Backend Developer
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={socialLocale} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternateEn, Astro.site).href} />
     <link rel="alternate" hreflang="en" href={new URL(alternateEn, Astro.site).href} />
     <link rel="alternate" hreflang="es" href={new URL(alternateEs, Astro.site).href} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
