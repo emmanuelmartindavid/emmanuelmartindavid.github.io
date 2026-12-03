@@ -45,6 +45,8 @@ jobs:
           grep -q 'GitHub (private repository)' dist/projects/vacancyrelay/index.html
           grep -q 'GitHub (repositorio privado)' dist/es/projects/vacancyrelay/index.html
 
+      - name: Verify portfolio evidence and SEO
+        run: python3 scripts/verify_portfolio.py
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
