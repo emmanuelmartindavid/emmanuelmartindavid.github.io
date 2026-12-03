@@ -29,9 +29,9 @@ const t=study[lang];
       <div class="evidence-metrics">{t.metrics.map(([value,label])=><div class="metric"><strong>{value}</strong><span>{label}</span></div>)}</div>
       <p class="study-note">{es?'Evidencia de la release v1.0.0; los datos del laboratorio son sintéticos.':'Evidence from v1.0.0; lab data is synthetic.'}</p>
     </section>
-    {study.screenshot && <section class="section">
+    {study.screenshot && <section class="section" id="demo">
       <h2 class="section-title">{es?'Aplicación real en ejecución':'Actual running application'}</h2>
-      <figure class="evidence-figure"><a href={assetUrl(study,study.screenshot)}><img src={'/evidence/'+study.slug+'.png'} alt={es?'Captura de '+study.name+' con datos sintéticos':'Screenshot of '+study.name+' with synthetic data'} loading="lazy" decoding="async" /></a><figcaption>{es?'Captura generada durante las pruebas automatizadas de interfaz.':'Screenshot generated during automated UI tests.'}</figcaption></figure>
+      <figure class="evidence-figure"><a href={assetUrl(study,study.screenshot)}><img src={'/evidence/'+study.slug+'.png'} alt={es?'Captura de '+study.name+' con datos sintéticos':'Screenshot of '+study.name+' with synthetic data'} loading="eager" decoding="async" /></a><figcaption>{es?'Captura generada durante las pruebas automatizadas de interfaz.':'Screenshot generated during automated UI tests.'}</figcaption></figure>
     </section>}
     <section class="section"><h2 class="section-title">{es?'El desafío':'The challenge'}</h2><p>{t.challenge}</p></section>
     <section class="section"><h2 class="section-title">{es?'Decisiones de ingeniería':'Engineering decisions'}</h2><ul class="experience-highlights">{t.decisions.map(d=><li>{d}</li>)}</ul></section>
