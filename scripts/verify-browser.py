@@ -11,7 +11,7 @@ axe_path = os.environ.get("AXE_SCRIPT")
 slugs = ("secureops", "migrationops", "fleetaudit", "mailflow", "vacancyrelay")
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for width, height, mode in ((1440, 1000, "desktop"), (390, 844, "mobile")):
+    for width, height, mode in ((1440, 1000, "desktop"), (768, 1024, "tablet"), (390, 844, "mobile")):
         page = browser.new_page(viewport={"width": width, "height": height})
         external = []
         page.on("request", lambda request: external.append(request.url) if not request.url.startswith(("http://127.0.0.1:4173/", "data:", "blob:")) else None)
@@ -45,6 +45,12 @@ with sync_playwright() as p:
                 audit.append(entry)
                 if path == prefix:
                     assert page.locator("#projects .project-card").count() == 5
+                    assert page.locator("#projects img").count() == 0, "Homepage project images must be consistent"
+                    assert page.locator("#projects .project-card .project-evidence").count() == 5
+                    assert page.locator("#projects .project-card .project-actions a").count() == 10
+                    assert page.locator("main > section").evaluate_all("(nodes) => nodes.map(node => node.id)") == ["experience", "projects", "skills", "contact"]
+                    for target in ("experience", "projects", "skills", "contact"):
+                        assert page.locator(f'.nav-links a[href="#{target}"]').count() == 1
                     for slug in slugs:
                         assert page.locator(f'#projects a[href="{prefix}projects/{slug}/"]').count() >= 1
                     page.screenshot(path=str(out / f"home-{lang}-{mode}.png"),full_page=True)
@@ -55,7 +61,7 @@ with sync_playwright() as p:
 (out / "quality-report.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
 violations = [entry for entry in audit if entry.get("violations")]
 assert not violations, json.dumps(violations, ensure_ascii=False)
-print("24 responsive page checks passed; actual UI screenshots captured.")
+print("36 responsive page checks passed; actual UI screenshots captured.")
 print(f"Maximum decoded page weight: {max(entry['bytes'] for entry in audit):,} bytes")
 print(f"Maximum resources per page: {max(entry['resources'] for entry in audit)}")
 if axe_path:
