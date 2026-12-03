@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const t = strings[lang];
 const es = lang === 'es';
 const altLang = es ? 'en' : 'es';
-const order = ['SecureOps', 'MigrationOps', 'VacancyRelay', 'FleetAudit', 'MailFlow'];
+const order = ['PaymentHub', 'SecureOps', 'MigrationOps', 'VacancyRelay', 'FleetAudit', 'MailFlow'];
 const projects = [...t.projects].sort((a,b) => order.indexOf(a.name)-order.indexOf(b.name));
 const skills = [
   { title: es ? 'Backend e integraciones' : 'Backend & integrations', items: ['PHP', 'Laravel', 'REST APIs', 'Webhooks', 'MySQL', 'SQL'] },
@@ -80,7 +80,7 @@ const nav = [
         <div class="section-heading">
           <p class="overline">02 / {es?'PORTFOLIO':'PORTFOLIO'}</p>
           <h2>{es?'Proyectos de ingeniería':'Engineering projects'}</h2>
-          <p class="section-description">{es?'Cinco proyectos personales con decisiones técnicas, pruebas y evidencia reproducible. Los benchmarks de laboratorio usan datos sintéticos.':'Five personal projects with technical decisions, tests and reproducible evidence. Lab benchmarks use synthetic data.'}</p>
+          <p class="section-description">{es?'Seis proyectos personales con decisiones técnicas, pruebas y evidencia reproducible. Los benchmarks de laboratorio usan datos sintéticos.':'Six personal projects with technical decisions, tests and reproducible evidence. Lab benchmarks use synthetic data.'}</p>
         </div>
         <div class="project-list">
           {projects.map((project,index)=>{
