@@ -30,6 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Retrieve verified release screenshots
+        run: |
+          mkdir -p public/evidence
+          curl --fail --location --retry 3 --max-time 90 https://github.com/emmanuelmartindavid/devSecOps_lab/releases/download/v1.0.0/incident-workspace.png -o public/evidence/secureops.png
+          curl --fail --location --retry 3 --max-time 90 https://github.com/emmanuelmartindavid/email-task-automation/releases/download/v1.0.0/mailflow-preview.png -o public/evidence/mailflow.png
+          python -c 'from pathlib import Path; assert all(p.read_bytes().startswith(bytes.fromhex("89504e470d0a1a0a")) for p in Path("public/evidence").glob("*.png"))'
+
       - name: Build
         run: npm run build
 
@@ -44,6 +51,19 @@ jobs:
           done
           grep -q 'GitHub (private repository)' dist/projects/vacancyrelay/index.html
           grep -q 'GitHub (repositorio privado)' dist/es/projects/vacancyrelay/index.html
+
+      - name: Verify all public case studies
+        run: |
+          for slug in secureops migrationops fleetaudit mailflow; do
+            for prefix in "" es/; do
+              test -f "dist/${prefix}projects/$slug/index.html"
+              grep -q "href=\"/${prefix}projects/$slug/\"" "dist/${prefix}index.html"
+              grep -q 'rel="canonical"' "dist/${prefix}projects/$slug/index.html"
+              grep -q 'releases/tag/v1.0.0' "dist/${prefix}projects/$slug/index.html"
+            done
+          done
+          test -s dist/evidence/secureops.png
+          test -s dist/evidence/mailflow.png
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
