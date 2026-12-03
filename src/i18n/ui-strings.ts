@@ -52,6 +52,11 @@ const languages = {
         description: 'PowerShell 7 hardware compliance automation lab with evidence validation, persistent audit history, hardware change detection, CSV/Excel reporting and an opt-in local Windows collector. Validated on Linux and Windows with a synthetic scenario of 2,000 devices and 4,000 observations.',
         url: 'https://github.com/emmanuelmartindavid/Auditoria-Hardware-Sucursales',
       },
+      {
+        name: 'MailFlow',
+        description: 'Python and PyQt5 desktop workflow automation lab: migration email previews, versioned templates, SQLite replay protection, optional draft-only classic Outlook adapter and tested Windows executable. Synthetic recipients only.',
+        url: 'https://github.com/emmanuelmartindavid/email-task-automation',
+      },
     ],
     footer: 'Built with Astro.',
     langLabel: 'ES',
@@ -109,6 +114,11 @@ const languages = {
         name: 'FleetAudit',
         description: 'Laboratorio de auditoría de hardware en PowerShell 7 con validación de evidencias, historial persistente, detección de cambios, reportes CSV/Excel y recolector local opcional para Windows. Validado en Linux y Windows con un escenario sintético de 2.000 equipos y 4.000 observaciones.',
         url: 'https://github.com/emmanuelmartindavid/Auditoria-Hardware-Sucursales',
+      },
+      {
+        name: 'MailFlow',
+        description: 'Laboratorio de automatización de correos de migración con Python y PyQt5: vistas previas, plantillas versionadas, prevención de duplicados con SQLite, adaptador opcional de borradores de Outlook clásico y ejecutable Windows probado. Destinatarios sintéticos.',
+        url: 'https://github.com/emmanuelmartindavid/email-task-automation',
       },
     ],
     footer: 'Construido con Astro.',
