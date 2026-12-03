@@ -64,6 +64,9 @@ jobs:
           done
           test -s dist/evidence/secureops.png
           test -s dist/evidence/mailflow.png
+          test -s dist/sitemap.xml
+          test -s dist/robots.txt
+          python -c 'import xml.etree.ElementTree as E; assert len(E.parse("dist/sitemap.xml").getroot()) == 12'
 
       - uses: actions/setup-python@v5
         with:
@@ -73,8 +76,13 @@ jobs:
         run: |
           python -m pip install playwright==1.65.3
           python -m playwright install --with-deps chromium
+          mkdir -p /tmp/axe-core
+          npm pack axe-core@4.10.3 --pack-destination /tmp/axe-core
+          tar -xzf /tmp/axe-core/axe-core-4.10.3.tgz -C /tmp/axe-core
 
       - name: Verify desktop and mobile navigation
+        env:
+          AXE_SCRIPT: /tmp/axe-core/package/axe.min.js
         run: |
           python -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/portfolio-server.log 2>&1 &
           server=$!
