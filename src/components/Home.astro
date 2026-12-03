@@ -75,16 +75,18 @@ const skillGroups = [
             <div class="project-card-top"><span class="project-glyph" aria-hidden="true">⌘</span><span class="project-index">0{index + 1}</span></div>
             <h3>{project.name}</h3>
             {study && <p class="project-category">{study.category[es?1:0]} · v1.0.0</p>}
-            {study?.screenshot && <a class="card-preview" href={href}><img src={'/evidence/'+study.slug+'.png'} alt={es?'Captura de '+study.name:'Screenshot of '+study.name} loading="lazy" decoding="async" /></a>}
-            <p>{study ? study[lang].lead : project.description}</p>
-            {study && <div class="card-metrics">{study[lang].metrics.map(([value,label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>}
-            {study && <div class="skills-grid project-stack">{study.stack.slice(0,4).map(s=><span class="skill-tag">{s}</span>)}</div>}
+            
+            {!study && <p class="project-category">{es?'Automatización de datos · Repositorio privado':'Data automation · Private repository'}</p>}
+            <p>{study ? study[lang].lead : (es?'Motor de búsqueda laboral con evaluación por evidencias, deduplicación, CVs adaptados y alertas Telegram.':'Evidence-based job matching, deduplication, tailored resumes and Telegram alerts.')}</p>
+            <div class="card-metrics">{(study ? study[lang].metrics : (es?[['7.108','Ofertas recolectadas en una ejecución'],['369','Pruebas aprobadas'],['74,77%','Compresión de archivos']]:[['7,108','Listings collected in one run'],['369','Passing tests'],['74.77%','Archive size reduction']])).map(([value,label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>
+            <div class="skills-grid project-stack">{(study?study.stack.slice(0,4):["Python","GitHub Actions","Cloudflare Workers","Telegram"]).map(s=><span class="skill-tag">{s}</span>)}</div>
             <div class="project-actions">
-              <a href={href} class="project-link">
+              <a href={href} class="project-link" aria-label={(es?"Ver caso de estudio de ":"View case study for ")+project.name}>
                 &#8594; {es ? 'Ver caso de estudio' : 'View case study'}
               </a>
-              {study && <a href={repoUrl(study)} class="project-link">GitHub ↗</a>}
-              {study && <a href={releaseUrl(study)} class="project-link">{es?'Release y evidencia':'Release & evidence'} ↗</a>}
+              {study && <a href={repoUrl(study)} class="project-link" aria-label={project.name+" GitHub"}>GitHub ↗</a>}
+              {study && <a href={releaseUrl(study)} class="project-link" aria-label={project.name+(es?" release y evidencia":" release and evidence")}>{es?'Release y evidencia':'Release & evidence'} ↗</a>}
+              {study?.screenshot && <a href={href+"#demo"} class="project-link" aria-label={(es?"Captura de ":"Screenshot of ")+project.name}>{es?"Captura real":"UI screenshot"} ↗</a>}
               {project.name === 'VacancyRelay' && <a href={vacancyRelayRepository.url} target="_blank" rel="noopener noreferrer" class="project-link" title={repositoryNote(lang)}>&#8594; {repositoryLabel(lang)}</a>}
             </div>
           </article>
@@ -123,6 +125,7 @@ const skillGroups = [
       ))}
     </section>
 
+    <section class="section contact-panel" id="contact"><h2 class="section-title">{es?'Contacto':'Contact'}</h2><p>{es?'¿Buscás un desarrollador backend o un perfil de automatización? Hablemos.':'Looking for a backend developer or automation engineer? Let’s talk.'}</p><div class="hero-actions"><a class="button button-primary" href="mailto:emmanuelmartindavid1@gmail.com">{es?'Enviar correo':'Send email'}</a><a class="button button-secondary" href="https://www.linkedin.com/in/emmanuel-martind/">LinkedIn ↗</a></div></section>
     </main>
 
     <footer class="footer">
@@ -139,4 +142,5 @@ const skillGroups = [
   .hero{min-height:auto;padding:3rem 0 4rem}.hero-top{margin-bottom:2rem}.impact-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem;max-width:800px}.impact-strip>div,.card-metrics>div{display:flex;flex-direction:column;gap:.4rem}.impact-strip>div{border-left:2px solid var(--accent);padding-left:1rem}.impact-strip strong{font:700 1.7rem var(--font-mono);color:var(--accent)}.impact-strip span,.card-metrics span{font-size:.8rem;color:var(--text-muted)}
   .project-card .project-category{color:var(--accent-green);font:.75rem var(--font-mono);margin-bottom:.8rem}.card-preview{display:block;overflow:hidden;border-radius:8px;border:1px solid var(--border);margin-bottom:1rem}.card-preview img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--bg)}.card-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;padding:.85rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1rem}.card-metrics strong{font:600 1rem var(--font-mono);color:var(--text)}.project-stack{margin-bottom:1rem}.project-stack .skill-tag{font-size:.7rem}.project-card .project-link{padding-top:.3rem}
   @media(max-width:540px){.site-nav{flex-wrap:wrap}.site-nav>div{order:3;flex-basis:100%}.impact-strip{grid-template-columns:1fr;gap:.8rem}.card-metrics{grid-template-columns:1fr}.card-metrics>div{flex-direction:row;align-items:baseline;gap:.7rem}}
+.contact-panel p{color:var(--text-muted);max-width:44rem}.project-card p{font-size:.95rem}.project-card .project-link{font-size:.85rem;min-height:32px;align-items:center}.project-card-top{margin-bottom:.9rem}.project-card .project-category{font-size:.8rem}.project-card h3{font-size:1.15rem}.site-nav a{min-height:32px;display:inline-flex;align-items:center}.card-metrics span{font-size:.82rem}
 </style>
