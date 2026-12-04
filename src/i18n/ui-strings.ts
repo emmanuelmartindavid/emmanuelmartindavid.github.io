@@ -33,6 +33,11 @@ const languages = {
     ],
     projects: [
       {
+        name: 'PaymentHub',
+        description: 'Laravel payment orchestration sandbox with idempotency, signed webhooks, durable workers, reconciliation and Livewire dashboard.',
+        url: 'https://github.com/emmanuelmartindavid/paymenthub',
+      },
+      {
         name: 'VacancyRelay',
         description: 'Automated job discovery and evidence-based matching engine. Integrates public job feeds and employer APIs, deduplicates records, tailors resumes and delivers Telegram alerts through a monitored scheduler. Python, GitHub Actions and Cloudflare Workers. Private deployment; open-source release in preparation.',
         url: '/projects/vacancyrelay/',
@@ -95,6 +100,11 @@ const languages = {
       },
     ],
     projects: [
+      {
+        name: 'PaymentHub',
+        description: 'Laboratorio Laravel de orquestación de pagos con idempotencia, webhooks firmados, workers persistentes, conciliación y dashboard Livewire.',
+        url: 'https://github.com/emmanuelmartindavid/paymenthub',
+      },
       {
         name: 'VacancyRelay',
         description: 'Motor automatizado de búsqueda laboral y evaluación por evidencias. Integra feeds públicos y APIs de empresas, deduplica registros, adapta CVs y envía alertas por Telegram mediante un scheduler supervisado. Python, GitHub Actions y Cloudflare Workers. Despliegue privado; publicación open source en preparación.',

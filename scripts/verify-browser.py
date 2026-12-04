@@ -8,7 +8,7 @@ out = Path("browser-evidence")
 out.mkdir(exist_ok=True)
 audit = []
 axe_path = os.environ.get("AXE_SCRIPT")
-slugs = ("secureops", "migrationops", "fleetaudit", "mailflow", "vacancyrelay")
+slugs = ("paymenthub", "secureops", "migrationops", "fleetaudit", "mailflow", "vacancyrelay")
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width, height, mode in ((1440, 1000, "desktop"), (768, 1024, "tablet"), (390, 844, "mobile")):
@@ -44,24 +44,24 @@ with sync_playwright() as p:
                     entry["violations"] = [{"id": v["id"], "impact": v["impact"], "nodes": [n["target"] for n in v["nodes"]]} for v in results["violations"]]
                 audit.append(entry)
                 if path == prefix:
-                    assert page.locator("#projects .project-card").count() == 5
+                    assert page.locator("#projects .project-card").count() == 6
                     assert page.locator("#projects img").count() == 0, "Homepage project images must be consistent"
-                    assert page.locator("#projects .project-card .project-evidence").count() == 5
-                    assert page.locator("#projects .project-card .project-actions a").count() == 10
+                    assert page.locator("#projects .project-card .project-evidence").count() == 6
+                    assert page.locator("#projects .project-card .project-actions a").count() == 12
                     assert page.locator("main > section").evaluate_all("(nodes) => nodes.map(node => node.id)") == ["experience", "projects", "skills", "contact"]
                     for target in ("experience", "projects", "skills", "contact"):
                         assert page.locator(f'.nav-links a[href="#{target}"]').count() == 1
                     for slug in slugs:
                         assert page.locator(f'#projects a[href="{prefix}projects/{slug}/"]').count() >= 1
                     page.screenshot(path=str(out / f"home-{lang}-{mode}.png"),full_page=True)
-                elif path.endswith("/secureops/") or path.endswith("/mailflow/"):
+                elif path.endswith("/paymenthub/") or path.endswith("/secureops/") or path.endswith("/mailflow/"):
                     page.screenshot(path=str(out / f"{path.split('/')[-2]}-{lang}-{mode}.png"),full_page=True)
         page.close()
     browser.close()
 (out / "quality-report.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
 violations = [entry for entry in audit if entry.get("violations")]
 assert not violations, json.dumps(violations, ensure_ascii=False)
-print("36 responsive page checks passed; actual UI screenshots captured.")
+print("42 responsive page checks passed; actual UI screenshots captured.")
 print(f"Maximum decoded page weight: {max(entry['bytes'] for entry in audit):,} bytes")
 print(f"Maximum resources per page: {max(entry['resources'] for entry in audit)}")
 if axe_path:
