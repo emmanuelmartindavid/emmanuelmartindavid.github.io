@@ -48,9 +48,13 @@ with sync_playwright() as p:
                     assert page.locator("#projects img").count() == 0, "Homepage project images must be consistent"
                     assert page.locator("#projects .project-card .project-evidence").count() == 6
                     assert page.locator("#projects .project-card .project-actions a").count() == 12
-                    assert page.locator("main > section").evaluate_all("(nodes) => nodes.map(node => node.id)") == ["experience", "projects", "skills", "contact"]
-                    for target in ("experience", "projects", "skills", "contact"):
+                    assert page.locator("main > section").evaluate_all("(nodes) => nodes.map(node => node.id)") == ["services", "experience", "projects", "skills", "contact"]
+                    for target in ("services", "experience", "projects", "skills", "contact"):
                         assert page.locator(f'.nav-links a[href="#{target}"]').count() == 1
+                    assert page.locator("#services .service-item").count() == 3
+                    assert page.locator("#services .service-cta[href^=\"mailto:\"]").count() == 3
+                    for slug in ("fleetaudit", "mailflow", "paymenthub", "secureops"):
+                        assert page.locator(f'#services a[href="{prefix}projects/{slug}/"]').count() >= 1
                     for slug in slugs:
                         assert page.locator(f'#projects a[href="{prefix}projects/{slug}/"]').count() >= 1
                     page.screenshot(path=str(out / f"home-{lang}-{mode}.png"),full_page=True)

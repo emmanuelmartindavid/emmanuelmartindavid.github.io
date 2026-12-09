@@ -25,7 +25,21 @@ const vacancy = {
   stack: ['Python','GitHub Actions','Cloudflare Workers','Telegram'],
   metrics: es ? [['7.108','Ofertas recolectadas en una ejecución'],['369','Pruebas aprobadas']] : [['7,108','Listings collected in one run'],['369','Passing tests']],
 };
+
+const servicePath = (slug:string) => (es ? '/es/' : '/') + 'projects/' + slug + '/';
+const services = es ? [
+  {name:'Automatización de reportes y Excel',problem:'¿Perdés horas copiando datos, consolidando planillas o enviando los mismos correos?',deliverable:'Un flujo que procesa archivos, valida datos y genera reportes o borradores de correo, con instrucciones de uso.',examples:[['fleetaudit','Reportes y auditoría'],['mailflow','Automatización de correos']]},
+  {name:'Integraciones de APIs y webhooks',problem:'¿Tus sistemas no se comunican o hay que actualizar información a mano?',deliverable:'Integraciones con validación, manejo de errores, prevención de duplicados y documentación.',examples:[['paymenthub','Orquestación de pagos'],['secureops','Webhooks y trazabilidad']]},
+  {name:'Desarrollo y soporte Laravel',problem:'¿Necesitás resolver un error o agregar una funcionalidad a tu sistema?',deliverable:'Cambios de alcance definido en PHP/Laravel, pruebas y entrega del código. Posibilidad de mantenimiento acordado.',examples:[['paymenthub','Backend Laravel']]}
+] : [
+  {name:'Reporting and Excel automation',problem:'Spending hours copying data, consolidating spreadsheets or sending repetitive emails?',deliverable:'A workflow that processes files, validates data and generates reports or email drafts, with usage instructions.',examples:[['fleetaudit','Reporting and auditing'],['mailflow','Email automation']]},
+  {name:'API and webhook integrations',problem:'Do your systems fail to communicate, or require manual data updates?',deliverable:'Integrations with validation, error handling, duplicate prevention and documentation.',examples:[['paymenthub','Payment orchestration'],['secureops','Webhooks and traceability']]},
+  {name:'Laravel development and support',problem:'Need to fix a bug or add a feature to an existing application?',deliverable:'Scoped PHP/Laravel changes, tests and source-code handover. Ongoing maintenance by agreement.',examples:[['paymenthub','Laravel backend']]}
+];
+const inquiry = (service:string) => 'mailto:emmanuelmartindavid1@gmail.com?subject='+encodeURIComponent((es?'Consulta freelance: ':'Freelance inquiry: ')+service)+'&body='+encodeURIComponent(es?'Hola Emmanuel,\n\nNecesito ayuda con:\nProceso o sistema actual:\nResultado esperado:\nFecha objetivo:\n\nGracias.':'Hi Emmanuel,\n\nI need help with:\nCurrent process or system:\nExpected outcome:\nTarget date:\n\nThanks.');
+
 const nav = [
+  ['services', es ? 'Servicios' : 'Services'],
   ['experience', es ? 'Experiencia' : 'Experience'],
   ['projects', es ? 'Proyectos' : 'Projects'],
   ['skills', es ? 'Habilidades' : 'Skills'],
@@ -48,7 +62,7 @@ const nav = [
           <p class="intro-text">{es?'Desarrollo sistemas de gestión financiera e integraciones con Laravel, APIs REST y webhooks. Diseño automatizaciones con Python, PowerShell y Ansible, respaldadas por pruebas y CI/CD.':'I build financial management systems and integrations with Laravel, REST APIs and webhooks. I design automation with Python, PowerShell and Ansible, backed by tests and CI/CD.'}</p>
           <div class="intro-actions">
             <a class="button button-primary" href="#projects">{es?'Explorar proyectos':'Explore projects'} <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#contact">{es?'Contactar':'Get in touch'}</a>
+            <a class="button button-secondary" href="#services">{es?'Servicios freelance':'Freelance services'}</a>
           </div>
           <div class="profile-links">
             <span>{t.location}</span>
@@ -63,6 +77,18 @@ const nav = [
           <p class="impact-source">{es?'Banco de la Nación Argentina · 2024–2026':'Banco de la Nación Argentina · 2024–2026'}</p>
         </aside>
       </header>
+
+      <section class="portfolio-section" id="services">
+        <div class="section-heading"><p class="overline">{es?'SERVICIOS FREELANCE':'FREELANCE SERVICES'}</p><h2>{es?'Menos tareas manuales. Sistemas que funcionan juntos.':'Less manual work. Systems that work together.'}</h2><p class="section-description">{es?'Proyectos de alcance definido para empresas y equipos. Trabajo remoto, en español o inglés, con presupuesto acordado antes de empezar.':'Scoped projects for businesses and teams. Remote collaboration in English or Spanish, with a quote agreed before work begins.'}</p></div>
+        <div class="service-grid">
+          {services.map(service=><article class="service-item">
+            <h3>{service.name}</h3><p>{service.problem}</p><p class="service-deliverable">{service.deliverable}</p>
+            <div class="service-evidence"><p class="overline">{es?'DEMOSTRACIONES TÉCNICAS':'TECHNICAL DEMONSTRATIONS'}</p>{service.examples.map(([slug,label])=><a href={servicePath(slug)}>{label} <span aria-hidden="true">↗</span></a>)}</div>
+            <a class="button button-secondary service-cta" href={inquiry(service.name)} aria-label={(es?'Consultar por ':'Ask about ')+service.name}>{es?'Solicitar presupuesto':'Request a quote'} <span aria-hidden="true">↗</span></a>
+          </article>)}
+        </div>
+        <p class="service-note">{es?'Los casos enlazados son proyectos personales con datos sintéticos; muestran capacidades técnicas, no resultados de clientes freelance. El alcance, plazo y precio se confirman para cada proyecto.':'Linked case studies are personal projects using synthetic data; they demonstrate technical capabilities, not freelance client results. Scope, timeline and price are agreed for each project.'}</p>
+      </section>
 
       <section class="portfolio-section" id="experience">
         <div class="section-heading"><p class="overline">01 / {es?'TRAYECTORIA':'CAREER'}</p><h2>{es?'Experiencia profesional':'Professional experience'}</h2></div>
@@ -127,6 +153,7 @@ const nav = [
 </Layout>
 <style>
   .portfolio-shell{max-width:1160px}
+  .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.service-item{display:flex;flex-direction:column;gap:.75rem;min-width:0;padding:1.3rem;border:1px solid var(--border);border-radius:12px;background:var(--bg-card)}.service-item h3{font-size:1.12rem;line-height:1.4}.service-item p{font-size:.88rem;line-height:1.65;color:var(--text-muted)}.service-item .service-deliverable{color:var(--text)}.service-evidence{display:flex;flex-direction:column;gap:.3rem;margin-top:auto;padding-top:.75rem;border-top:1px solid var(--border)}.service-evidence a{font-size:.84rem;min-height:32px;display:inline-flex;align-items:center;gap:.3rem}.service-cta{justify-content:center;min-height:44px;text-align:center;margin-top:.35rem}.service-note{font-size:.78rem;color:var(--text-muted);line-height:1.65;margin-top:1rem}.nav-links{min-width:0}@media(max-width:850px){.service-grid{grid-template-columns:1fr}.service-item{padding:1.1rem}.service-cta{align-self:flex-start}}
   .site-nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--border)}
   .brand{font-size:1.35rem;font-weight:800;color:var(--text);letter-spacing:-.06em}.brand span{color:var(--accent)}
   .nav-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}.site-nav a{display:inline-flex;align-items:center;min-height:36px}.nav-links a{color:var(--text-muted);font-size:.9rem}.nav-links a:hover{color:var(--accent)}
